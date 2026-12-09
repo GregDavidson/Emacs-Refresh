@@ -1,0 +1,76 @@
+* Installing Emacs-Refresh
+
+** If you're on an Apple Macintosh System
+- MacOS is based on a [[https://en.wikipedia.org/wiki/POSIX][POSIX]] ([[https://en.wikipedia.org/wiki/List_of_BSD_operating_systems][BSD]]) Operating System, but:
+  - Apple doesn't provide Developer (Build) Tools by default!
+  - You'll want to install at least ~git~ and ~emacs~
+- You have many options, here are two:
+  - You can install [[https://developer.apple.com/documentation/xcode/installing-the-command-line-tools][Apple's POSIX Developer Tools]]
+    - Note that some of these tools are a bit out of date!
+  - You can use [[https://brew.sh/][The Homebrew Package Manager]]
+    - Homebrew provides more packages and they're more up-to-date!
+
+** If you're on a Microsoft Windows System
+- You could install Microsoft's [[https://learn.microsoft.com/en-us/windows/wsl/install][Windows Subsystem for Linux]]
+  - and then do things the [[https://en.wikipedia.org/wiki/POSIX][POSIX]] (GNU/Linux) way inside that VM
+- You could install everything you need as Native Microsoft Windows Applications
+  - [[https://git-scm.com/install/windows][Installing Git for Microsoft Windows]]
+    - You'll run ~git~ from a Microsoft Windows "Command Prompt"
+  - [[https://www.gnu.org/software/emacs/download.html][Installing GNU-Emacs on Microsoft Windows (or any other platform)]]
+    - You can run Emacs as a Microsoft Windows Graphical Application
+    - You'll want to read [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Windows-HOME.html][Emacs Profile under Microsoft Windows]]
+
+** Where Should You Put Our Repository FIRST?
+
+Let's assume you initially put in under ~/Gits/Emacs-Refresh
+- Note: The initial "~/" means "under your home directory"
+  - this is understood by [[https://en.wikipedia.org/wiki/POSIX][POSIX]] Tools, e.g. Emacs, Shells, etc.
+- From a Posix Shell (bash, zsh or ksh) you can say:
+  - cd # make sure you're in your home directory
+  - mkdir -p Gits # create Gits/ if it doesn't exist yet
+    - from a Microsoft Windows Command Prompt: md Gits
+  - cd Gits/
+  - git clone https://github.com/GregDavidson/Emacs-Refresh.git
+  - ls # You should see Emacs-Refresh
+    - from a Microsoft Windows Command Prompt: dir/w
+  - cd Emacs-Refresh
+  - ls # You're in our Working Directory!
+
+** Where's The Simplest Place To Put It Afterwards?
+
+You could make it be your ~/.emacs.d/ directory
+- This is best if you're using Microsoft Windows
+  - as Microsoft Windows lacks [[https://en.wikipedia.org/wiki/POSIX][POSIX]] symbolic links
+  - see [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Windows-HOME.html][Emacs Profile under Microsoft Windows]]
+- It's also fine on a [[https://en.wikipedia.org/wiki/POSIX][POSIX]] system if you really like us
+- If this is what you'd like to do, just move & rename the folder to ~/.emacs.d
+  - or wherever Microsoft Windows expects it to be
+
+But read on for a more flexible option!
+
+** Where's A More Flexible Place To Put It?
+
+- Leave our Repository in its own well-named directory
+  - We'll assume ~/Gits/Emacs-Refresh/ but you can put it where you wish.
+- Then link what you need from there into your ~/.emacs.d/
+
+If you have a typical POSIX Development Environment
+- You can run our install script by typing
+  - bash ./install.bash
+- Help is available by running
+  - bash ./install.bash help
+- Or you can read the script.
+
+Or you can do the install manually from the shell
+- # Assuming your shell is bash, zsh or ksh:
+- cd ~/Gits/Emacs-Refresh # or wherever you put it
+- mkdir -p ~/.emacs.d/My-Emacs
+- # first save any profile files you already have:
+- mv -f ~/.emacs ~/emacs.d/early-init.el ~/.emacs.d/init.d ~/.emacs.d/My-Emacs
+- # then link our files into place:
+- ln -s  ~+/early-init.el ~+/.emacs.d/init.d ~+/Emacs-Refresh ~/.emacs.d/
+  - Note: '~+/' expands into the absolute path to a file.
+  - You can see this if you run: echo ~+/early-init.el
+
+Or if you prefer doing such things from a Graphical Shell
+- Have at it!
