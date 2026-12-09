@@ -3,6 +3,17 @@
 DRAFT * DRAFT * DRAFT
 - *This repository is NOT YET READY FOR YOU*!
 
+
+** TL;dr Installing & Hacking Emacs Refresh
+
+Emacs Refresh is
+- A Modern, Simpler  [[https://www.gnu.org/software/emacs][GNU Emacs]] Profile
+  - Inspired by [[https://codeberg.org/ashton314/emacs-bedrock][Emacs Bedrock]]
+- With more flexible [[file:INSTALL.org][Installation Options]]
+- And [[file:hacking-emacs-refresh.org][Non-Destructively Hackable!]]
+
+** Let's Get Acquainted
+
 - Repository Name :: Emacs-Refresh
 - Alternate Name :: Emacs-Over-30
 
@@ -32,110 +43,24 @@ Emacs-Refresh is New!
 - Emacs-Refresh is eminently hackable:
 - It is designed to make it easier for you to further customize it!
 
-** Installing Emacs-Refresh
+** Emacs Refresh instead of Emacs Bedrock
 
-*** If you're on an Apple Macintosh System
-- MacOS is based on a [[https://en.wikipedia.org/wiki/POSIX][POSIX]] ([[https://en.wikipedia.org/wiki/List_of_BSD_operating_systems][BSD]]) Operating System, but:
-  - Apple doesn't provide Developer (Build) Tools by default!
-  - You'll want to install at least ~git~ and ~emacs~
-- You have many options, here are two:
-  - You can install [[https://developer.apple.com/documentation/xcode/installing-the-command-line-tools][Apple's POSIX Developer Tools]]
-    - Note that some of these tools are a bit out of date!
-  - You can use [[https://brew.sh/][The Homebrew Package Manager]]
-    - Homebrew provides more packages and they're more up-to-date!
+Emacs Bedrock is also small, simple and modern
+- Emacs Bedrock provides customization files in a Git Repository
+- Customizing Emacs Bedrock requires editing the files they provide.
+- This makes it difficult to merge in their later improvements.
 
-*** If you're on a Microsoft Windows System
-- You could install Microsoft's [[https://learn.microsoft.com/en-us/windows/wsl/install][Windows Subsystem for Linux]]
-  - and then do things the [[https://en.wikipedia.org/wiki/POSIX][POSIX]] (GNU/Linux) way inside that VM
-- You could install everything you need as Native Microsoft Windows Applications
-  - [[https://git-scm.com/install/windows][Installing Git for Microsoft Windows]]
-    - You'll run ~git~ from a Microsoft Windows "Command Prompt"
-  - [[https://www.gnu.org/software/emacs/download.html][Installing GNU-Emacs on Microsoft Windows (or any other platform)]]
-    - You can run Emacs as a Microsoft Windows Graphical Application
-    - You'll want to read [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Windows-HOME.html][Emacs Profile under Microsoft Windows]]
+You can Hack Emacs Refresh without editing our files!
+- All of our Emacs customizations are /conditional/!
+- Your Emacs customization files can
+  - load any of our customization files,
+  - selectively suppressing any undesired features:
+  - your customizations take precedence!
 
-*** Where Should You Put Our Repository FIRST?
+Updating our files with new versions is easy
+- Your latest ideas and our latest ideas will synergize smoothly!
+- The mechanism is simple and [[file:hacking-emacs-refresh.org][Well Documented]]!
 
-Let's assume you initially put in under ~/Gits/Emacs-Refresh
-- Note: The initial "~/" means "under your home directory"
-  - this is understood by [[https://en.wikipedia.org/wiki/POSIX][POSIX]] Tools, e.g. Emacs, Shells, etc.
-- From a Posix Shell (bash, zsh or ksh) you can say:
-  - cd # make sure you're in your home directory
-  - mkdir -p Gits # create Gits/ if it doesn't exist yet
-    - from a Microsoft Windows Command Prompt: md Gits
-  - cd Gits/
-  - git clone https://github.com/GregDavidson/Emacs-Refresh.git
-  - ls # You should see Emacs-Refresh
-    - from a Microsoft Windows Command Prompt: dir/w
-  - cd Emacs-Refresh
-  - ls # You're in our Working Directory!
-
-*** Where's The Simplest Place To Put It Afterwards?
-
-You could make it be your ~/.emacs.d/ directory
-- This is best if you're using Microsoft Windows
-  - as Microsoft Windows lacks [[https://en.wikipedia.org/wiki/POSIX][POSIX]] symbolic links
-  - see [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Windows-HOME.html][Emacs Profile under Microsoft Windows]]
-- It's also fine on a [[https://en.wikipedia.org/wiki/POSIX][POSIX]] system if you really like us
-- If this is what you'd like to do, just move & rename the folder to ~/.emacs.d
-  - or wherever Microsoft Windows expects it to be
-
-But read on for a more flexible option!
-
-*** Where's A More Flexible Place To Put It?
-
-- Leave our Repository in its own well-named directory
-  - We'll assume ~/Gits/Emacs-Refresh/ but you can put it where you wish.
-- Then link what you need from there into your ~/.emacs.d/
-
-If you have a typical POSIX Development Environment
-- You can run our install script by typing
-  - bash ./install.bash
-- Help is available by running
-  - bash ./install.bash help
-- Or you can read the script.
-
-Or you can do the install manually from the shell
-- # Assuming your shell is bash, zsh or ksh:
-- cd ~/Gits/Emacs-Refresh # or wherever you put it
-- mkdir -p ~/.emacs.d/My-Emacs
-- # first save any profile files you already have:
-- mv -f ~/.emacs ~/emacs.d/early-init.el ~/.emacs.d/init.d ~/.emacs.d/My-Emacs
-- # then link our files into place:
-- ln -s  ~+/early-init.el ~+/.emacs.d/init.d ~+/Emacs-Refresh ~/.emacs.d/
-  - Note: '~+/' expands into the absolute path to a file.
-  - You can see this if you run: echo ~+/early-init.el
-
-Or if you prefer doing such things from a Graphical Shell
-- Have at it!
-
-** Emacs-Refresh is /Non-Destructively Hackable!/
-
-Our init files automatically load your files!
-- early-init.el loads My-Emacs/early-init.el /first/ if it exists
-- init.el loads My-Emacs/init.el /last/ if it exists
-
-So don't change any of our files, i.e.
-- Don't change early-init.el or init.el
-- or anything under Emacs-Refresh/
-
-Suppress or modify any of the features we provide
-- with feature flags in your My-Emacs/early-init.el file!
-- Read early-init.el for more details!
-
-Put your extensions in My-Emacs/init.el
-- and load any other files you like from there!
-
-You can put your files anywhere in your /.emacs.d/ but:
-- Because many Emacs Packages create files and subdirectories there
-- we prefer to keep all of our customizations under My-Emacs/
-
-** You can update your Emacs-Refresh as you wish
-
-Whenever there's a version of Emacs-Refresh
-- for example, targeting new features of Emacs or Emacs Packages we like
-You can use ~git~ to get the latest version of Emacs-Refresh
-- cd ~/Gits/Emacs-Refresh # or wherever you put it
-- git status
-  - # if this doesn't work, you're not in the correct directory!
-- git pull
+Emacs Refresh comes with
+- [[file:INSTALL.org][Flexible Installation Options]]
+- Including an aotomatic Installation Script!

@@ -1,3 +1,4 @@
+
 * Hacking Emacs Bedrock
 
 ** Emacs-Refresh is /Non-Destructively Hackable!/
@@ -30,3 +31,104 @@ You can use ~git~ to get the latest version of Emacs-Refresh
 - git status
   - # if this doesn't work, you're not in the correct directory!
 - git pull
+
+** Files We Provide, Files You Can Provide
+
+*** Key Directories
+
+- user-emacs-directory :: usually $HOME/.emacs.d/
+- refresh-dir :: Emacs-Refresh under user-emacs-directory
+- user-refresh-dir :: user-refresh under user-emacs-directory
+  - This is where you should put all of your customizations!
+  - This is where you'll do any minor or major Emacs hacking.
+  - Consider making this a Git repository and keeping it at a foundry
+    on the Internet where you can always find it and share it with
+    your amazed friends!
+
+You can generally ignore any other subdirectories under user-emacs-directory.
+- Such subdirectories should be automatically managed by appropriate Emacs features, including those of Emacs Packages you've added.
+- Unless something gets messed up or you're trying to be clever, you
+  should rarely need to mess with them.
+
+*** Key Files
+
+There are only three files you will normally want to pay attention to.
+
+- early-init-asap.el :: in user-refresh-dir
+  - Your file controlling the Early Initialization Phase
+  - This file is Optional!
+  - If present, it should only contain one form, looking like
+    - (defvar refresh-alist '(...))
+  - where the ... elements control early-init features
+  - usually excluding them
+- Read early-init.el in refresh-dir for details!
+  - Maybe we'll provide more/better documentation later??
+
+- init-main.el :: in user-refresh-dir
+  - Put all of your non-emacs-refresh customizations here!
+  - If you get into Emacs Hacking in a big way, you can break up your personal Emacs code into multiple files. Keep them all in your user-refresh-dir and and load them from your init-main.el.
+
+- custom-file :: in user-emacs-directory
+  - Used by the [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Easy-Customization.html][Emacs Customization System]]
+  - You can edit it directly, or via the Emacs Customization System.
+
+*** Optional Feature Files
+
+We provide some files you can optionally load to provide some popular
+optional features.  These are all curently under the folder
+- Bedrock-Inspired/ :: which is under Bedrock-Inspired
+
+We're working on making these better as well as easier to control!!
+
+*** If You Want More Control
+
+Here's the order in which files are loaded at Emacs Startup
+- All files under refresh-dir should be present
+- All files in your user-refresh-dir are optional
+  - as it the user-refresh-dir itself!
+
+**** Early-Initialization Phase
+
+This is the order in which Emacs-Refresh loads files during the Emacs
+Early-Initialization Phase.
+
+You should probably not mess with any of this, unless and until you've
+gotten heavily into Emacs hacking.  Remember, you should be able to
+control any of this via your two files
+- early-init-asap.el :: use refresh-alist to control our features
+- early-init-last.el :: for any extra things to do during this phase
+
+early-init.el in emacs-user-directory
+- early-init-asap.el in user-refresh-dir
+- early-init-instead.el exists in the user-refresh-dir
+  * this is an unusual alternative path!
+  * early-init-instead.el is loaded
+  * nothing more is done by early-init.el
+- if we're still on the usual path
+  - early-init.el in refresh dir
+    + refresh-lib.elc or .el in refresh-dir
+  - early-init-last.el in user-refresh-dir
+
+**** Main Initialization and Customization Phase
+
+This is the order in which Emacs-Refresh loads files AFTER the Emacs
+Early-Initialization Phase.
+
+You should probably not mess with any of this, unless and until you've
+gotten heavily into Emacs hacking.  Remember, you should be able to
+control any of this via your two files
+- init-asap.el :: set variables which control our init file features
+- init-main.el :: for everything else you want to do
+
+init.el in refresh-dir
+- early-init.el in refresh dir
+  - just in case it was missed earlier
+  - which won't happen unless you seize control!
+- init-asap.el in user-refresh-dir
+- init-instead.el in user-refresh-dir
+     - if this is present, init.el is DONE!
+  + this is an unusual alternative path!
+  + early-init-instead.el is loaded
+  + nothing more is done by early-init.el
+5. init-last.el in user-refresh-dir
+

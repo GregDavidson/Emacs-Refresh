@@ -74,3 +74,15 @@ Or you can do the install manually from the shell
 
 Or if you prefer doing such things from a Graphical Shell
 - Have at it!
+
+** Notes & Changes
+
+User-Refresh/ can now have any of the files
+- early-init.el :: used /instead/ of our early-init.el
+  - and installed where that would go by our initialization shell script
+- early-init-asap.el :: loaded asap by our early-init.el
+- early-init-last.el :: loaded at the end by our early-init.el
+- init.el :: used /instead/ of our init.el
+  - and installed where that would go by our initialization shell script
+- init-asap.el :: loaded asap by our init.el
+- init-last.el :: loaded at the end by our init.el
