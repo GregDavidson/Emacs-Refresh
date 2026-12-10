@@ -1,4 +1,4 @@
-* Emacs New
+* Emacs Refresh
 
 DRAFT * DRAFT * DRAFT
 - *This repository is NOT YET READY FOR YOU*!
@@ -7,34 +7,39 @@ DRAFT * DRAFT * DRAFT
 ** TL;dr Installing & Hacking Emacs Refresh
 
 Emacs Refresh is
-- A Modern, Simpler  [[https://www.gnu.org/software/emacs][GNU Emacs]] Profile
+- A Modern, Simpler [[https://www.gnu.org/software/emacs][GNU Emacs]] Profile
   - Inspired by [[https://codeberg.org/ashton314/emacs-bedrock][Emacs Bedrock]]
 - With more flexible [[file:INSTALL.org][Installation Options]]
-- And [[file:hacking-emacs-refresh.org][Non-Destructively Hackable!]]
+- And which is [[file:hacking-emacs-refresh.org][Non-Destructively Hackable!]]
+
+You can install Emacs Refresh right now using its [[file:INSTALL.org][Installation Options]]
+or you can read on to learn more!
 
 ** Let's Get Acquainted
 
 - Repository Name :: Emacs-Refresh
 - Alternate Name :: Emacs-Over-30
+  - Did you get the joke?
 
-Note: If you're reading this file from Emacs in Org-Mode then
-- Pressing TAB repeatedly on any header line
-  - i.e., lines beginning with * characters, a space, and a title
-- collapses or expands the section(s) under that header,
-- so you can ignore the parts of this document you don't care about!
+Note: If you're reading this file from Emacs in [[https://orgmode.org/][Org-Mode]]
+- you can use [[https://orgmode.org/orgguide.html#Visibility-Cycling][Visibility Cycling]] to read it:
+  - Pressing TAB repeatedly on any header line
+    - i.e., lines beginning with * characters, a space, and a title
+  - collapses or expands the section(s) under that header,
+  - letting you focus on specific sections of this document.
 
 ** Why Are We Creating The Emacs-Refresh Emacs Profile?
 
-Emacs > version 31 is more powerful and more mature:
+Emacs > version 31 is more powerful and more mature than before:
 - Less configuration is required to make it perform well,
 - better packages are available,
-- and it's easier to hack given
+- and it's easier to hack Emacs, given
   - Lexical Binding,
-  - many Common Lisp features,
+  - many features from Common Lisp,
   - and more!
 
 It's time for a new Emacs Profile!
-- Smaller, Simpler yet More Powerful = Better!
+- Smaller, simpler yet More Powerful = Better!
 - Inspired by Emacs-Bedrock but (of course) deviating!
 
 Emacs-Refresh is New!
@@ -50,7 +55,7 @@ Emacs Bedrock is also small, simple and modern
 - Customizing Emacs Bedrock requires editing the files they provide.
 - This makes it difficult to merge in their later improvements.
 
-You can Hack Emacs Refresh without editing our files!
+You can Hack Emacs Refresh without editing any of our files!
 - All of our Emacs customizations are /conditional/!
 - Your Emacs customization files can
   - load any of our customization files,

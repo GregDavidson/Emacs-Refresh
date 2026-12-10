@@ -42,8 +42,8 @@
 
 ;; *** Init File Paths
 
-(defvar user-refresh-init-asap
-  (refresh-truename "init-asap.el" user-refresh-dir)
+(defvar user-refresh-init-first
+  (refresh-truename "init-first.el" user-refresh-dir)
   "load asap (as soon as possible), if present" )
 
 (defvar user-refresh-init-instead
@@ -63,7 +63,7 @@
 
 ;; is this ASAP enough??
 ;; We don't allow it to displace early-init load!
-(refresh-try-load user-refresh-init-asap)
+(refresh-try-load user-refresh-init-first)
 
 ;; This would replace our current file!
 (unless (refresh-try-load user-refresh-init-instead)

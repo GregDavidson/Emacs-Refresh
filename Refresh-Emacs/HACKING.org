@@ -54,13 +54,13 @@ You can generally ignore any other subdirectories under user-emacs-directory.
 
 There are only three files you will normally want to pay attention to.
 
-- early-init-asap.el :: in user-refresh-dir
+- early-init-first.el :: in user-refresh-dir
   - Your file controlling the Early Initialization Phase
   - This file is Optional!
-  - If present, it should only contain one form, looking like
+  - If present, it should only contain one form, looking like this:
     - (defvar refresh-alist '(...))
-  - where the ... elements control early-init features
-  - usually excluding them
+  - where the ... elements control Early Init features
+  - usually excluding those features!
 - Read early-init.el in refresh-dir for details!
   - Maybe we'll provide more/better documentation later??
 
@@ -77,15 +77,16 @@ There are only three files you will normally want to pay attention to.
 We provide some files you can optionally load to provide some popular
 optional features.  These are all curently under the folder
 - Bedrock-Inspired/ :: which is under Bedrock-Inspired
-
+- SOON TO MOVE TO Refresh-Extras/ !!
 We're working on making these better as well as easier to control!!
 
-*** If You Want More Control
+*** If You Want Even More Control
 
-Here's the order in which files are loaded at Emacs Startup
+Look at the order which Emacs-Refresh loads files at Emacs Startup
 - All files under refresh-dir should be present
 - All files in your user-refresh-dir are optional
   - as it the user-refresh-dir itself!
+- You can seize control via those optional files!
 
 **** Early-Initialization Phase
 
@@ -95,19 +96,22 @@ Early-Initialization Phase.
 You should probably not mess with any of this, unless and until you've
 gotten heavily into Emacs hacking.  Remember, you should be able to
 control any of this via your two files
-- early-init-asap.el :: use refresh-alist to control our features
+- early-init-first.el :: use refresh-alist to control our features
 - early-init-last.el :: for any extra things to do during this phase
 
 early-init.el in emacs-user-directory
-- early-init-asap.el in user-refresh-dir
-- early-init-instead.el exists in the user-refresh-dir
-  * this is an unusual alternative path!
-  * early-init-instead.el is loaded
-  * nothing more is done by early-init.el
++ early-init-first.el :: in user-refresh-dir
++ early-init-instead.el :: exists in the user-refresh-dir
+  - this is an unusual alternative path!
+  + early-init-instead.el :: is loaded
+  - early-init.el skips its usual tasks
+    - Read it to know what you're now missing!
+    - It's now up to you to provide substitutes!
 - if we're still on the usual path
-  - early-init.el in refresh dir
-    + refresh-lib.elc or .el in refresh-dir
-  - early-init-last.el in user-refresh-dir
+  - early-init.el performs its usual tasks
+    + early-init.el :: in refresh dir
+    + refresh-lib.elc or .el :: in refresh-dir
+  + early-init-last.el :: in user-refresh-dir
 
 **** Main Initialization and Customization Phase
 
@@ -117,18 +121,20 @@ Early-Initialization Phase.
 You should probably not mess with any of this, unless and until you've
 gotten heavily into Emacs hacking.  Remember, you should be able to
 control any of this via your two files
-- init-asap.el :: set variables which control our init file features
+- init-first.el :: set variables which control our init file features
 - init-main.el :: for everything else you want to do
 
 init.el in refresh-dir
-- early-init.el in refresh dir
++ early-init.el :: in refresh-dir
   - just in case it was missed earlier
-  - which won't happen unless you seize control!
-- init-asap.el in user-refresh-dir
-- init-instead.el in user-refresh-dir
-     - if this is present, init.el is DONE!
-  + this is an unusual alternative path!
-  + early-init-instead.el is loaded
-  + nothing more is done by early-init.el
-5. init-last.el in user-refresh-dir
-
+  - which won't happen unless you seized control earlier!
++ init-first.el :: in user-refresh-dir
++ init-instead.el :: in user-refresh-dir
+  - this is an unusual alternative path!
+  + init-instead.el is loaded
+  - init.el skips its usual tasks
+    - Read it to know what you're now missing!
+    - It's now up to you to provide substitutes!
+- if we're still on the usual path
+  - init.el performs its usual tasks
++ init-last.el :: in user-refresh-dir

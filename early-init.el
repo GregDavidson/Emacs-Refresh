@@ -2,7 +2,7 @@
 
 ;; * Minimal early-init.el in user-emacs-directory
 
-;; Loads your user-refresh-early-init-asap file, if present
+;; Loads your user-refresh-early-init-first file, if present
 ;; Sets up our unpatented Easy Extension Mechanisms
 ;; Loads your user-refresh-early-init-last file, if present
 
@@ -20,8 +20,8 @@
   (refresh-truename "user-refresh/" user-emacs-directory)
   "optional directory for user's customization files we have hooks for, plus whatever else they want to put there" )
 
-(defvar user-refresh-early-init-asap
-  (refresh-truename "early-init-asap.el" user-refresh-dir)
+(defvar user-refresh-early-init-first
+  (refresh-truename "early-init-first.el" user-refresh-dir)
   "load asap (as soon as possible), if present" )
 
 ;; this would replace anything else we do!
@@ -51,7 +51,7 @@ path exists (return nil)"
 	  path ) ) )
 
 ;; ASAP is NOW!
-(refresh-try-load user-refresh-early-init-asap)
+(refresh-try-load user-refresh-early-init-first)
 
 (unless (refresh-try-load user-refresh-early-init-instead)
 
